@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>给 Mark 的 Anki 私教分享课</title>
+    <!-- 引入 Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 使用一个常见的无衬线字体，使其更有系统UI的感觉 */
+        body {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            background-color: #008080; /* 经典的 Windows 桌面青色 */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* 改为 flex-start 以在移动端顶部对齐 */
+            min-height: 100vh;
+            padding: 1rem; /* 减小 padding 适配移动端 */
+            /* overflow: hidden; */ /* 移除，以允许滚动 */
+        }
+        
+        /* 在大屏幕上恢复垂直居中和较大的 padding */
+        @media (min-width: 768px) {
+            body {
+                align-items: center;
+                padding: 2rem;
+            }
+        }
+
+        /* 模拟 Windows 98 的窗口样式 */
+        .window {
+            background-color: #c0c0c0; /* 经典灰色 */
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 700px;
+            border-radius: 3px;
+        }
+
+        .title-bar {
+            background: linear-gradient(to right, #000080, #1084d0); /* 经典蓝色渐变 */
+            color: white;
+            padding: 4px 8px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 2px 2px 0 0;
+        }
+        
+        .title-bar-controls {
+            display: flex;
+            gap: 3px;
+        }
+        
+        .control-button {
+            background-color: #c0c0c0;
+            border-top: 1px solid #ffffff;
+            border-left: 1px solid #ffffff;
+            border-right: 1px solid #404040;
+            border-bottom: 1px solid #404040;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 14px;
+            line-height: 1;
+            padding-bottom: 2px; /* 像素对齐 */
+        }
+        
+        .content-area {
+            background-color: #c0c0c0;
+            padding: 1rem;
+        }
+        
+        /* 模拟内凹的面板 */
+        .inset-panel {
+            background-color: #f0f0f0;
+            border-top: 2px solid #808080;
+            border-left: 2px solid #808080;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .inset-panel-light {
+             background-color: #ffffff;
+             border-top: 2px solid #808080;
+             border-left: 2px solid #808080;
+             border-right: 2px solid #ffffff;
+             border-bottom: 2px solid #ffffff;
+             padding: 1rem;
+             margin-bottom: 1rem;
+        }
+
+        /* 模拟按钮 */
+        .win-button {
+            background-color: #c0c0c0;
+            border-top: 2px solid #ffffff;
+            border-left: 2px solid #ffffff;
+            border-right: 2px solid #404040;
+            border-bottom: 2px solid #404040;
+            padding: 0.5rem 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+        
+        .win-button:active {
+            border-top: 2px solid #404040;
+            border-left: 2px solid #404040;
+            border-right: 2px solid #ffffff;
+            border-bottom: 2px solid #ffffff;
+            background-color: #b9b9b9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 窗口容器 --><div class="window">
+        <!-- 标题栏 --><div class="title-bar">
+            <span>Anki_Course.html</span>
+            <div class="title-bar-controls">
+                <div class="control-button">_</div>
+                <div class="control-button">□</div>
+                <div class="control-button">X</div>
+            </div>
+        </div>
+        
+        <!-- 主要内容区域 --><div class="content-area">
+            
+            <h1 class="text-2xl font-bold text-center mb-4">给 Mark 的 Anki 私教分享课</h1>
+            
+            <!-- 课程目标 --><div class="inset-panel">
+                <h2 class="text-xl font-bold mb-2">课程目标</h2>
+                <p class="text-base">
+                    上手熟练使用间隔复习笔记软件 Anki，建立一套解决自己问题的工作流， 减少制卡阻力。
+                </p>
+            </div>
+            
+            <!-- 课程形式 --><div class="inset-panel">
+                <h2 class="text-xl font-bold mb-2">课程形式</h2>
+                <ul class="list-disc list-inside space-y-1">
+                    <li><strong>异步：</strong>线上飞书知识库交付 (含有文字教程和视频录屏演示)</li>
+                    <li><strong>同步：</strong>线下约时间沟反馈 + S (实际操作</li>
+                </ul>
+            </div>
+            
+            <!-- 暂定分享章节 --><div class="inset-panel-light">
+                <h2 class="text-xl font-bold mb-3">暂定分享章节</h2>
+                
+                <ol class="list-decimal list-inside space-y-3">
+                    <li>
+                        <strong>当记忆成为一种选择</strong>
+                        <p class="text-sm pl-4 text-gray-700">什么是间隔复习，以及白豆具体如何实践</p>
+                    </li>
+                    <li>
+                        <strong>白豆喜欢的博主都怎么用间隔复习</strong>
+                    </li>
+                    <li>
+                        <strong>Anki 基础概念理解</strong>
+                    </li>
+                    <li>
+                        <strong>学会制卡与 Ai 模板</strong>
+                        <p class="text-sm pl-4 text-gray-700">学会制卡以及用 Ai 来自己写各种风格的卡片模板</p>
+                    </li>
+                    <li>
+                        <strong>打通飞书和 Anki</strong>
+                        <p class="text-sm pl-4 text-gray-700">打通飞书和Anki的屏障，让制卡更低阻力</p>
+                    </li>
+                    <li>
+                        <strong>Anki 实用插件</strong>
+                        <p class="text-sm pl-4 text-gray-700">ai、热力图、视频卡片等</p>
+                    </li>
+                    <li>
+                        <strong>实际如何使用</strong>
+                    </li>
+                </ol>
+            </div>
+            
+            <!-- 按钮 --><div class="text-center mt-6">
+                <button id="readyButton" class="win-button">
+                    我已准备好
+                </button>
+            </div>
+            
+            <!-- 状态栏 --><div class="inset-panel mt-6 mb-0 p-2 text-sm text-gray-700">
+                © 2025 白豆AI课程 | 准备就绪
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- 引入 confetti 库 --><script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script>
+        document.getElementById('readyButton').addEventListener('click', function() {
+            // 礼花效果
+            confetti({
+                particleCount: 200, // 礼花数量
+                spread: 120, // 散开角度
+                origin: { y: 0.6 }, // 从页面中部稍低处喷出
+                position: 'fixed', // 确保礼花相对视口定位
+                disableForReducedMotion: true
+            });
+            confetti({
+                particleCount: 200,
+                spread: 120,
+                origin: { y: 0.6 },
+                // 延迟一小段时间，制造多次喷射的效果
+                startVelocity: 40,
+                gravity: 1.2,
+                scalar: 0.9,
+                ticks: 300,
+                position: 'fixed', // 确保礼花相对视口定位
+                disableForReducedMotion: true
+            });
+        });
+    </script>
+
+</body>
+</html>
+
